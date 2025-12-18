@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fisika – Konsep Dasar Gerak</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      line-height: 1.6;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1e88e5;
+    }
+    .rumus {
+      background: #e3f2fd;
+      padding: 10px;
+      border-left: 5px solid #1e88e5;
+      margin: 10px 0;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      display: block;
+      margin: 10px auto;
+      background: #fafafa;
+    }
+    footer {
+      background: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Website Fisika – Materi Gerak</h1>
+  <p>Konsep Dasar Gerak | GLB & GLBB | Gerak Dua Dimensi | Gerak Melingkar</p>
+</header>
+
+<section>
+  <h2>1. Konsep Dasar Gerak</h2>
+  <p><b>Apersepsi:</b> Pernahkah kamu memperhatikan kendaraan yang melaju di jalan? Perubahan posisi benda terhadap waktu disebut <b>gerak</b>.</p>
+  <div class="rumus">
+    <p>Kecepatan rata-rata: v = s / t</p>
+    <p>Percepatan: a = Δv / t</p>
+  </div>
+  <p><b>Contoh soal:</b> Sebuah benda menempuh jarak 20 m dalam 4 s. Tentukan kecepatannya!</p>
+  <p><b>Jawab:</b> v = 20 / 4 = 5 m/s</p>
+</section>
+
+<section>
+  <h2>2. Gerak Lurus Beraturan (GLB)</h2>
+  <p><b>Apersepsi:</b> GLB terjadi ketika benda bergerak lurus dengan kecepatan tetap.</p>
+  <div class="rumus">
+    <p>s = v × t</p>
+  </div>
+  <p><b>Contoh soal:</b> Mobil bergerak dengan kecepatan 10 m/s selama 5 s. Berapa jarak tempuhnya?</p>
+  <p><b>Jawab:</b> s = 10 × 5 = 50 m</p>
+  <canvas id="glb" width="400" height="100"></canvas>
+</section>
+
+<section>
+  <h2>3. Gerak Lurus Berubah Beraturan (GLBB)</h2>
+  <p><b>Apersepsi:</b> GLBB adalah gerak lurus dengan percepatan tetap.</p>
+  <div class="rumus">
+    <p>v = v₀ + at</p>
+    <p>s = v₀t + ½at²</p>
+  </div>
+  <p><b>Contoh soal:</b> Benda mula-mula diam, dipercepat 2 m/s² selama 4 s. Tentukan jarak tempuhnya.</p>
+  <p><b>Jawab:</b> s = ½ × 2 × 4² = 16 m</p>
+  <canvas id="glbb" width="400" height="100"></canvas>
+</section>
+
+<section>
+  <h2>4. Gerak Dua Dimensi (Gerak Parabola)</h2>
+  <p><b>Apersepsi:</b> Gerak dua dimensi terjadi pada benda yang bergerak pada sumbu x dan y, misalnya bola yang ditendang.</p>
+  <div class="rumus">
+    <p>x = v₀ cosθ × t</p>
+    <p>y = v₀ sinθ × t − ½gt²</p>
+  </div>
+  <p><b>Contoh soal:</b> Bola ditendang dengan sudut 45°. Geraknya membentuk lintasan parabola.</p>
+  <canvas id="parabola" width="400" height="200"></canvas>
+</section>
+
+<section>
+  <h2>5. Gerak Melingkar</h2>
+  <p><b>Apersepsi:</b> Gerak melingkar terjadi ketika benda bergerak membentuk lintasan lingkaran, seperti kipas angin.</p>
+  <div class="rumus">
+    <p>v = ωr</p>
+    <p>aₛ = v² / r</p>
+  </div>
+  <p><b>Contoh soal:</b> Benda bergerak melingkar dengan kecepatan 4 m/s pada jari-jari 2 m. Tentukan percepatan sentripetalnya.</p>
+  <p><b>Jawab:</b> a = 4² / 2 = 8 m/s²</p>
+  <canvas id="melingkar" width="200" height="200"></canvas>
+</section>
+
+<footer>
+  <p>© 2025 Website Pembelajaran Fisika</p>
+</footer>
+
+<script>
+  // Animasi GLB
+  const glb = document.getElementById('glb').getContext('2d');
+  let x1 = 0;
+  function animGLB() {
+    glb.clearRect(0,0,400,100);
+    glb.beginPath();
+    glb.arc(x1,50,10,0,Math.PI*2);
+    glb.fill();
+    x1 += 2;
+    if(x1 > 400) x1 = 0;
+    requestAnimationFrame(animGLB);
+  }
+  animGLB();
+
+  // Animasi GLBB
+  const glbb = document.getElementById('glbb').getContext('2d');
+  let x2 = 0, v = 0;
+  function animGLBB() {
+    glbb.clearRect(0,0,400,100);
+    glbb.beginPath();
+    glbb.arc(x2,50,10,0,Math.PI*2);
+    glbb.fill();
+    v += 0.1;
+    x2 += v;
+    if(x2 > 400){ x2 = 0; v = 0; }
+    requestAnimationFrame(animGLBB);
+  }
+  animGLBB();
+
+  // Animasi Parabola
+  const par = document.getElementById('parabola').getContext('2d');
+  let t = 0;
+  function animParabola() {
+    par.clearRect(0,0,400,200);
+    let x = 50 + 40*t;
+    let y = 150 - (80*t - 20*t*t);
+    par.beginPath();
+    par.arc(x,y,6,0,Math.PI*2);
+    par.fill();
+    t += 0.05;
+    if(x > 400 || y > 200) t = 0;
+    requestAnimationFrame(animParabola);
+  }
+  animParabola();
+
+  // Animasi Gerak Melingkar
+  const cir = document.getElementById('melingkar').getContext('2d');
+  let a = 0;
+  function animCircle() {
+    cir.clearRect(0,0,200,200);
+    let cx = 100 + 60*Math.cos(a);
+    let cy = 100 + 60*Math.sin(a);
+    cir.beginPath();
+    cir.arc(cx,cy,8,0,Math.PI*2);
+    cir.fill();
+    a += 0.05;
+    requestAnimationFrame(animCircle);
+  }
+  animCircle();
+</script>
+
+</body>
+</html>
